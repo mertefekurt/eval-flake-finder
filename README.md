@@ -1,16 +1,18 @@
-# eval-flake-finder
+<p align="center">
+  <img src="assets/readme-cover.svg" alt="Eval Flake Finder cover" width="100%" />
+</p>
 
-**Decision Record.** Spot flaky LLM eval cases from repeated run notes.
+# Eval Flake Finder
 
-## Status
+![stack](https://img.shields.io/badge/stack-Python-0891b2?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-b45309?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-be185d?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-4b5563?style=flat-square)
 
-Eval suites lose trust when cases pass and fail randomly. This CLI scans run summaries for instability signals.
+Spot flaky LLM eval cases from repeated run notes.
 
-## Problem
+## Why it exists
 
-`eval-flake-finder` accepts evaluation run notes, CSV export, or JSONL text in text, JSON, JSONL, or CSV form.
+Small review tasks are easy to skip when the signal lives in notes, spreadsheets, or loosely formatted exports. `eval-flake-finder` turns those checks into a repeatable command with plain findings and CI-friendly exit codes.
 
-## Decision
+## Quick run
 
 ```bash
 python -m pip install -e ".[dev]"
@@ -18,30 +20,31 @@ eval-flake-finder examples/sample.txt
 eval-flake-finder examples/sample.txt --json --fail-on medium
 ```
 
-## Consequences
+## Rule set
 
-| Rule | Severity | Meaning |
-|---|---:|---|
+| Rule | Severity | What it catches |
+| --- | --- | --- |
 | `pass-fail-mix` | high | case has mixed pass/fail outcomes |
 | `high-variance` | medium | score variance is high |
 | `judge-disagreement` | low | judges disagree |
 
-## Validation
+## Input
 
-```bash
-ruff check .
-pytest
-python -m eval_flake_finder --help
-```
+The reader accepts plain text, JSON, JSONL, and CSV. That keeps it useful for hand-written notes, review exports, and small automation jobs.
 
-License: MIT
-
-### Example Input
+## Sample risky input
 
 ```text
 case auth-17 pass fail pass variance high judge disagreement
 ```
 
-### Architecture
+## Development
 
-`cli.py` reads files, `core.py` evaluates records, and `rules.py` keeps the eval-flake-finder policy surface explicit.
+```bash
+python -m pip install -e ".[dev]"
+ruff check .
+pytest
+python -m eval_flake_finder --help
+```
+
+`cli.py` handles arguments, `core.py` reads and evaluates records, and `rules.py` keeps the Eval Flake Finder policy easy to review.
