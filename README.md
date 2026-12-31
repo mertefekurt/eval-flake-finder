@@ -1,5 +1,7 @@
 # eval-flake-finder
 
+This project is now part of [recordlint](https://github.com/mertefekurt/recordlint) as `recordlint check eval-flake-finder`. This repository is archived.
+
 Spot flaky LLM eval cases from repeated run notes.
 
 It is a small command-line checker with no dependencies. Give it a file of short, plain-language records and it reports the ones that match a known problem.
